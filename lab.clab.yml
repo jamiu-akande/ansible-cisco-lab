@@ -1,0 +1,6 @@
+name: ccnp-lab
+topology:
+  nodes:
+    core-rtr-01:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:latest

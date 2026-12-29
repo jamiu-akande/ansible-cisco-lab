@@ -1,0 +1,39 @@
+---
+- name: Configure Live Virtual Router via JSON-RPC API
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    router_ip: "172.20.20.2"
+
+  tasks:
+    - name: Set Loopback0 IP address and description via API
+      ansible.builtin.uri:
+        url: "http://{{ router_ip }}/jsonrpc"
+        method: POST
+        url_username: admin
+        url_password: "{{ 'NokiaSrl1!' }}"
+        force_basic_auth: true
+        body_format: json
+        body:
+          jsonrpc: "2.0"
+          id: 1
+          method: set
+          params:
+            commands:
+              - action: update
+                path: /interface[name=lo0]
+                value:
+                  description: "Automated by Ansible JSON-RPC API"
+                  admin-state: enable
+                  subinterface:
+                    - index: 0
+                      ipv4:
+                        admin-state: enable
+                        address:
+                          - ip-prefix: 10.255.255.1/32
+      register: api_response
+
+    - name: Print API response
+      ansible.builtin.debug:
+        var: api_response.json
