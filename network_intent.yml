@@ -13,3 +13,7 @@ interfaces:
     description: Router ID for OSPF/BGP
     ip_address: 10.255.255.1
     subnet_mask: 255.255.255.255
+  - name: GigabitEthernet0/2
+    description: Link to Core Firewall
+    ip_address: 172.16.1.1
+    subnet_mask: 255.255.255.252
