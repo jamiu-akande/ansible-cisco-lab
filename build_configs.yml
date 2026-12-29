@@ -1,0 +1,13 @@
+---
+- name: Generate Cisco IOS Config from YAML Intent
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - network_intent.yml
+
+  tasks:
+    - name: Render Cisco configuration file
+      ansible.builtin.template:
+        src: cisco_base.j2
+        dest: "./{{ hostname }}.cfg"

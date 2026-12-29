@@ -1,0 +1,15 @@
+---
+hostname: CORE-RTR-01
+domain_name: cardiff-lab.local
+ntp_servers:
+  - 10.10.1.10
+  - 10.10.1.11
+interfaces:
+  - name: GigabitEthernet0/1
+    description: Uplink to Distribution Switch
+    ip_address: 192.168.10.1
+    subnet_mask: 255.255.255.252
+  - name: Loopback0
+    description: Router ID for OSPF/BGP
+    ip_address: 10.255.255.1
+    subnet_mask: 255.255.255.255

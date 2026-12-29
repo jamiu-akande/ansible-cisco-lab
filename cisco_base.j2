@@ -1,0 +1,15 @@
+hostname {{ hostname }}
+ip domain name {{ domain_name }}
+!
+{% for server in ntp_servers %}
+ntp server {{ server }}
+{% endfor %}
+!
+{% for intf in interfaces %}
+interface {{ intf.name }}
+ description {{ intf.description }}
+ ip address {{ intf.ip_address }} {{ intf.subnet_mask }}
+ no shutdown
+!
+{% endfor %}
+end
